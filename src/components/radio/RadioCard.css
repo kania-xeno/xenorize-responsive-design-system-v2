@@ -1,0 +1,320 @@
+/* ============================================================
+   RadioCard — full-surface selectable radio card (↳radio-card)
+   Figma: ↳radio-card ComponentSet node 2164:13613, page ❖ Radio.
+   Tokens: L3 vars from tokens.css only — no :root block in this file.
+
+   Figma geometry:
+     Root:        360px HORIZONTAL, padding=16, gap=14, cornerRadius=12
+     Left slot:   Type-dependent icons/logos (40–44px)
+     Content:     VERTICAL frame with title row + description
+     Right:       ↳radio indicator (20×20)
+
+   State architecture (DT-D2-A corrected):
+     Visual states are driven by:
+       - :has(.radio-card__input:checked)  (native input state — survives uncontrolled nav)
+       - .radio-card--disabled             (disabled prop — not runtime-navigable state)
+       - :hover pseudo-class               (browser)
+       - :focus-within                     (browser, fires when hidden input gains focus)
+     Inner indicator states are driven by :has() + :focus-within (not JS class).
+
+   Shadow / focus ring:
+     Default:     --shadow-regular-xsmall (I-29: external effect style)
+     Focused:     --shadow-focus-ring-primary (components/buttons/important-focus)
+     Hover:       No shadow change per Figma (I-23: Hover border also absent)
+     Disabled:    No shadow
+
+   Border / selected state (#16 PARTIAL):
+     --radio-card-border-active is NOT in tokens.css (skipped: stpatrick/500 parity gap).
+     Selected states (Default/On, Hover/On, Focused/On) fall back to
+     --radio-card-border-default. Carry open: I-32, DT-D2-A visual sign-off required.
+
+   bg Disabled (NF-01):
+     --radio-card-bg-disabled not in CSS — Disabled variants bind to radio-card/bg/default
+     per Figma A3.2 confirmation. Disabled uses --radio-card-bg-default.
+
+   Hover border (I-23):
+     Hover card variants have strokeCount=0 in Figma — no hover border in this implementation.
+     --radio-card-border-hover exists in tokens.css but is intentionally NOT applied here.
+
+   Open findings (carry to DT-D2-A):
+     #16: selected border PARTIAL (see above)
+     I-23: Hover border absent in Figma
+     I-29: External card shadow effect style
+     NF-01: Disabled bg uses default bg
+   ============================================================ */
+
+/* -----------------------------------------------------------
+   .radio-card — root card container
+   OD-02: width: 100% — fills container width; Figma 360px is a baseline.
+   box-sizing: border-box — padding does not increase total width.
+   cursor: pointer — full card surface is interactive.
+   user-select: none — prevents text selection on click/drag.
+   gap=14 → --spacing-14 if exists, else closest: check tokens below.
+   ⚠ Verify padding/gap values during Figma QA.
+   ----------------------------------------------------------- */
+.radio-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  padding: var(--spacing-16);
+  gap: var(--spacing-14, 14px);
+  background-color: var(--radio-card-bg-default);
+  border: 1px solid var(--radio-card-border-default);
+  border-radius: var(--radius-12);
+  box-shadow: var(--shadow-regular-xsmall);
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* -----------------------------------------------------------
+   .radio-card__input — visually hidden native radio input
+   Covers the full card area so the browser handles keyboard focus,
+   Tab stop, and form semantics. :focus-within on .radio-card
+   renders the visual focus ring.
+   z-index: 1 — above card surface to receive clicks/keyboard.
+   ----------------------------------------------------------- */
+.radio-card__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+  border-radius: var(--radius-12);
+}
+
+.radio-card__input:disabled {
+  cursor: not-allowed;
+}
+
+/* -----------------------------------------------------------
+   Hover state
+   Figma: bg changes, NO border change (I-23: strokeCount=0 on Hover).
+   --radio-card-border-hover exists in tokens.css but is intentionally NOT applied.
+   ----------------------------------------------------------- */
+.radio-card:not(.radio-card--disabled):hover {
+  background-color: var(--radio-card-bg-hover);
+  box-shadow: none;
+}
+
+/* -----------------------------------------------------------
+   Selected/On state (Default + Focused)
+   DT-D2-A: :has(:checked) replaces --selected class (Defect A fix).
+   #16 PARTIAL: --radio-card-border-active not in CSS.
+   Using --radio-card-border-default as stand-in.
+   Carry open: I-32, DT-D2-A visual sign-off.
+   ----------------------------------------------------------- */
+.radio-card:has(.radio-card__input:checked):not(.radio-card--disabled) {
+  background-color: var(--radio-card-bg-selected);
+  /* #16 PARTIAL: border-color would be --radio-card-border-active but token is skipped.
+     Using border-default as stand-in. DT-D2-A visual decision required. */
+  border-color: var(--radio-card-border-default);
+  box-shadow: none;
+}
+
+/* Selected + Hover */
+.radio-card:has(.radio-card__input:checked):not(.radio-card--disabled):hover {
+  background-color: var(--radio-card-bg-selected-hover);
+  /* #16 PARTIAL: same border-default stand-in */
+  border-color: var(--radio-card-border-default);
+}
+
+/* -----------------------------------------------------------
+   Focused state — :focus-within fires when hidden input gains focus
+   AT-04.4: card-level focus ring only — inner indicator suppressed.
+   --shadow-focus-ring-primary = components/buttons/important-focus equivalent.
+   ----------------------------------------------------------- */
+.radio-card:focus-within {
+  box-shadow: var(--shadow-focus-ring-primary);
+  outline: none;
+}
+
+/* Focused + Selected */
+.radio-card:has(.radio-card__input:checked):focus-within {
+  background-color: var(--radio-card-bg-selected);
+  /* #16 PARTIAL: border-default stand-in */
+  border-color: var(--radio-card-border-default);
+  box-shadow: var(--shadow-focus-ring-primary);
+}
+
+/* Focused + Hover (edge case — keep default bg) */
+.radio-card:not(:has(.radio-card__input:checked)):not(.radio-card--disabled):hover:focus-within {
+  background-color: var(--radio-card-bg-default);
+}
+
+/* -----------------------------------------------------------
+   Disabled state
+   NF-01: --radio-card-bg-disabled not in CSS — Figma Disabled variants
+   bind to radio-card/bg/default. Using --radio-card-bg-default.
+   ----------------------------------------------------------- */
+.radio-card--disabled {
+  background-color: var(--radio-card-bg-default);
+  border-color: var(--radio-card-border-default);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* -----------------------------------------------------------
+   .radio-card__left-slot — type-dependent left icon/logo/badge
+   flex-shrink: 0 — OD-01: left slot must remain fixed-size.
+   Consumer controls size and content.
+   ----------------------------------------------------------- */
+.radio-card__left-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* -----------------------------------------------------------
+   .radio-card__content — VERTICAL frame: title + description
+   flex: 1 fills remaining row space.
+   min-width: 0 enables text wrapping per OD-01.
+   ----------------------------------------------------------- */
+.radio-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  flex: 1;
+  min-width: 0;
+}
+
+/* -----------------------------------------------------------
+   .radio-card__title-row — HORIZONTAL: label + sublabel + badge
+   flex-wrap: wrap — OD-01: label row can wrap if width is very narrow.
+   gap: --spacing-4 (inferred from DS conventions).
+   ⚠ Verify gap during Figma QA.
+   ----------------------------------------------------------- */
+.radio-card__title-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+}
+
+/* Label — Sofia Pro SemiBold 14px 143% */
+.radio-card__label {
+  font-family: "Sofia Pro", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.43;
+  color: var(--radio-card-text-label);
+  /* OD-01: no truncation, white-space wraps by default */
+}
+
+/* Sublabel — Sofia Pro Regular 12px 133% */
+.radio-card__sublabel {
+  font-family: "Sofia Pro", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.33;
+  color: var(--radio-card-text-sublabel);
+}
+
+/* Badge slot */
+.radio-card__badge {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* Description — Sofia Pro Regular 14px 143% */
+.radio-card__description {
+  font-family: "Sofia Pro", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.43;
+  color: var(--radio-card-text-description);
+  /* OD-01: text wraps, no truncation */
+}
+
+/* -----------------------------------------------------------
+   .radio-card__indicator — right-anchored visual radio
+   Paint-as-ring: indicator-bg (16×16) + indicator-box (13×13 or 8×8).
+   ml:auto pushes to right end of flex row.
+   flex-shrink: 0 — OD-01: indicator must remain 20×20.
+   AT-04.4: NO focus ring on this inner indicator — card provides ring.
+   ----------------------------------------------------------- */
+.radio-card__indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.radio-card__indicator-bg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--radio-border-default);
+  box-shadow: var(--shadow-below-xs);
+  flex-shrink: 0;
+}
+
+.radio-card__indicator-box {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: var(--radius-full);
+  background-color: var(--radio-bg);
+  flex-shrink: 0;
+}
+
+/* --- Indicator: Selected/On state (DT-D2-A: :has replaces --selected class) --- */
+.radio-card:has(.radio-card__input:checked):not(.radio-card--disabled) .radio-card__indicator-bg {
+  background-color: var(--radio-border-active);
+  box-shadow: none;
+}
+
+.radio-card:has(.radio-card__input:checked):not(.radio-card--disabled) .radio-card__indicator-box {
+  width: 8px;
+  height: 8px;
+}
+
+/* --- Indicator: Hover/Off state (I-04 token used, carry open) --- */
+.radio-card:not(:has(.radio-card__input:checked)):not(.radio-card--disabled):hover .radio-card__indicator-bg {
+  background-color: var(--radio-dot-disabled);
+}
+
+/* --- Indicator: Focused/Off state (I-05 token used, carry open) --- */
+.radio-card:not(:has(.radio-card__input:checked)):not(.radio-card--disabled):focus-within .radio-card__indicator-bg {
+  background-color: var(--radio-border-active);
+  box-shadow: var(--shadow-below-xs);
+}
+
+/* --- Indicator: Disabled/Off state (box ABSENT per Figma A2.2) ---
+   DT-D2-A I-28 fix: --radio-border-disabled replaces --radio-border-default.
+   Computed: Light #EAEAEA, Dark #5C5C5C (not #515567). */
+.radio-card--disabled:not(:has(.radio-card__input:checked)) .radio-card__indicator-bg {
+  background-color: var(--radio-border-disabled);
+  box-shadow: none;
+}
+
+.radio-card--disabled:not(:has(.radio-card__input:checked)) .radio-card__indicator-box {
+  display: none;
+}
+
+/* --- Indicator: Disabled/On state (box 8×8) ---
+   DT-D2-A I-28 fix: --radio-border-disabled replaces --radio-border-default. */
+.radio-card--disabled:has(.radio-card__input:checked) .radio-card__indicator-bg {
+  background-color: var(--radio-border-disabled);
+  box-shadow: none;
+}
+
+.radio-card--disabled:has(.radio-card__input:checked) .radio-card__indicator-box {
+  width: 8px;
+  height: 8px;
+  display: block;
+  background-color: var(--radio-bg);
+}

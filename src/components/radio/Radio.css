@@ -1,0 +1,204 @@
+/* ============================================================
+   Radio — Atomic radio control (↳radio)
+   Figma: ↳radio ComponentSet node 2133:3084, page ❖ Radio.
+   Tokens: L3 vars from tokens.css only — no :root block in this file.
+
+   Paint-as-ring technique (Figma anatomy):
+     .radio             — 20×20px outer container
+     .radio__indicator  — 20×20px alignment frame (focus ring target)
+     .radio__bg         — 16×16px circle; fill = border/active/disabled token
+     .radio__box        — 13×13px Off / 8×8px On inner circle; fill = radio-bg (white)
+     The visible ring is the size differential between bg and box.
+
+   Shadow architecture:
+     --shadow-below-xs      → box circle, Default/Hover/Focused OFF states only
+                              (Figma: inline DROP_SHADOW effectStyleId=null on box RECTANGLE)
+     --shadow-focus-ring-primary → indicator, :focus-visible (components/buttons/important-focus)
+
+   Open findings (carry to DT-D2-A — do NOT resolve here):
+     I-04: Hover/Off bg uses --radio-dot-disabled (semantic mismatch)
+     I-05: Focused/Off bg uses --radio-border-active (shared with selected states)
+     I-23: Radio Card Hover border absent in Figma
+     I-28: Disabled states use --radio-border-default not --radio-border-disabled
+     NF-01: --radio-bg-disabled not in CSS; Disabled/Off box ABSENT per Figma A2.2 evidence
+   ============================================================ */
+
+/* -----------------------------------------------------------
+   .radio — outer container
+   20×20px — provides overflow-visible context for the focus ring
+   on .radio__indicator. Must not have overflow:hidden.
+   display:inline-flex centers the indicator within the container.
+   flex-shrink:0 prevents compression in flex parents.
+   ----------------------------------------------------------- */
+.radio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  position: relative;
+  flex-shrink: 0;
+  /* overflow: visible — intentional. Focus ring on .radio__indicator bleeds
+     beyond its own bounds (--shadow-focus-ring-primary spread=4px). */
+}
+
+/* -----------------------------------------------------------
+   .radio__input — visually hidden native radio
+   Covers the full 20×20 container so all pointer and keyboard
+   events are received by the browser's native radio input.
+   opacity:0 hides the native control; .radio__indicator provides
+   the custom visual. z-index:1 places it above .radio__indicator.
+   ----------------------------------------------------------- */
+.radio__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.radio__input:disabled {
+  cursor: not-allowed;
+}
+
+/* -----------------------------------------------------------
+   .radio__indicator — 20×20 alignment frame
+   Contains .radio__bg and receives the focus ring box-shadow.
+   display:flex centers .radio__bg.
+   overflow:visible required — focus ring bleeds outside bounds.
+   ----------------------------------------------------------- */
+.radio__indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  /* overflow: visible — intentional. Focus ring must not be clipped. */
+}
+
+/* -----------------------------------------------------------
+   .radio__bg — 16×16 outer ring circle
+   Figma: bg RECTANGLE 16×16, fill = radio/border/* token.
+   Default fill = --radio-border-default (subtle border color).
+   display:flex centers .radio__box.
+   box-shadow: --shadow-below-xs — Figma: inline DROP_SHADOW on box RECTANGLE
+     rgba(27,28,29,0.12) offset(0,2) blur=4 spread=-2.
+     Applied here (not on .radio__box) for simpler state management.
+     Off states only — cleared explicitly on On and Disabled states.
+   ----------------------------------------------------------- */
+.radio__bg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--radio-border-default);
+  box-shadow: var(--shadow-below-xs);
+  flex-shrink: 0;
+}
+
+/* -----------------------------------------------------------
+   .radio__box — inner white circle
+   Figma: box RECTANGLE child of bg; 13×13 (Off) / 8×8 (On).
+   fill = --radio-bg (surface/white). Centered by bg flexbox.
+   ABSENT in Disabled/Off variant (Figma A2.2: effectStyleId=null,
+   child node ABSENT in 2133:3103). Controlled below via display:none.
+   ----------------------------------------------------------- */
+.radio__box {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: var(--radius-full);
+  background-color: var(--radio-bg);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   STATE VARIANTS — CSS sibling combinator (~)
+   Pattern: .radio__input:<pseudo> ~ .radio__indicator [.child] { }
+   .radio__input and .radio__indicator are sibling children of .radio.
+   ============================================================ */
+
+/* -----------------------------------------------------------
+   Hover / Off
+   Figma: bg fill = radio/dot/disabled (VariableID:2609:4566)
+   I-04: semantic mismatch (text token used as surface fill).
+   I-04 is carried open — do not resolve here.
+   ----------------------------------------------------------- */
+.radio__input:not(:checked):not(:disabled):hover ~ .radio__indicator .radio__bg {
+  background-color: var(--radio-dot-disabled);
+}
+
+/* -----------------------------------------------------------
+   On (checked) — Default, Hover, Focused states
+   Figma: bg fill = radio/border/active (brand/primary/base)
+   box shrinks from 13×13 → 8×8 (the ring grows)
+   box-shadow cleared — Figma: OFF-state shadow absent on On states
+   ----------------------------------------------------------- */
+.radio__input:checked:not(:disabled) ~ .radio__indicator .radio__bg {
+  background-color: var(--radio-border-active);
+  box-shadow: none;
+}
+
+.radio__input:checked:not(:disabled) ~ .radio__indicator .radio__box {
+  width: 8px;
+  height: 8px;
+}
+
+/* -----------------------------------------------------------
+   Focused/Off
+   Figma: bg fill = radio/border/active (I-05: shared with selected)
+   Focus ring on .radio__indicator via box-shadow.
+   I-05 carried open — do not resolve here.
+   ----------------------------------------------------------- */
+.radio__input:focus-visible:not(:checked):not(:disabled) ~ .radio__indicator .radio__bg {
+  background-color: var(--radio-border-active);
+}
+
+/* Focus ring — both Off and On, all non-disabled focused states */
+.radio__input:focus-visible:not(:disabled) ~ .radio__indicator {
+  box-shadow: var(--shadow-focus-ring-primary);
+  outline: none;
+}
+
+/* -----------------------------------------------------------
+   Disabled states
+   DT-D2-A I-28 fix: --radio-border-disabled replaces --radio-border-default.
+   A3.2 bound nodes 2133:3104 and 2133:3106 to radio/border/disabled.
+   Computed: Light #EAEAEA (same as default), Dark #5C5C5C (differs from default #515567).
+   bg-shadow cleared — no shadow on disabled states.
+   ----------------------------------------------------------- */
+.radio__input:disabled ~ .radio__indicator .radio__bg {
+  background-color: var(--radio-border-disabled);
+  box-shadow: none;
+}
+
+/* Disabled/Off: box ABSENT — Figma A2.2 confirms ABSENT (node not present).
+   NF-01: --radio-bg-disabled is not in CSS (design intent pending); box hidden here. */
+.radio__input:disabled:not(:checked) ~ .radio__indicator .radio__box {
+  display: none;
+}
+
+/* Disabled/On: box present (8×8), fill = --radio-bg (white) */
+.radio__input:disabled:checked ~ .radio__indicator .radio__box {
+  width: 8px;
+  height: 8px;
+  display: block;
+  background-color: var(--radio-bg);
+}
+
+/* -----------------------------------------------------------
+   .radio-group — radiogroup container
+   display:flex with column direction is a sensible default for
+   vertically stacked radio groups. Consumers may override.
+   ----------------------------------------------------------- */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+}

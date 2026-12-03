@@ -1118,6 +1118,68 @@
   --checkbox-card-text-sublabel:     var(--color-text-muted);         /* text/neutral/muted */
   --checkbox-card-text-description:  var(--color-text-muted);         /* text/neutral/muted */
 
+  /* ↳radio — L3 tokens (5 vars; 2 deferred: radio/bg-disabled, radio/dot/active).
+     Figma: ↳radio ComponentSet, page ❖ Radio, collection VariableCollectionId:1902:2617.
+     L3 variable IDs: 2609:4560 (bg), 2609:4562–64 (border.*), 2609:4566 (dot/disabled).
+     dot/disabled: I-04 carry — do NOT apply to Hover/Off without I-04 resolution.
+     DT-D1.1 2026-11-27. */
+  --radio-bg:               var(--color-surface-white);           /* radio/bg             → surface/neutral/white  · L: #ffffff  D: #24262e */
+  --radio-border-active:    var(--color-brand-primary);           /* radio/border/active  → brand/primary/base    · L: #403297  D: #9589d9 */
+  --radio-border-default:   var(--color-border-subtle);           /* radio/border/default → border/neutral/subtle · L: #eaeaea  D: #515567 */
+  --radio-border-disabled:  var(--color-state-disabled-border);   /* radio/border/disabled → state/disabled-border · L: #eaeaea  D: #5c5c5c */
+  --radio-dot-disabled:     var(--color-text-disabled);           /* radio/dot/disabled   → text/neutral/disabled · L: #d1d1d1  D: #515567 */
+
+  /* ↳radio-label — L3 tokens (3 vars; 1 deferred: radio-label/bg).
+     Figma: ↳radio-label ComponentSet, page ❖ Radio, collection VariableCollectionId:1902:2617.
+     L3 variable IDs: 2609:4558 (text/label), 2609:4559 (text/sublabel), 2609:4557 (text/description).
+     OD-03 open: disabled label text muting approach undecided.
+     DT-D1.1 2026-11-27. */
+  --radio-label-text-label:        var(--color-text-strong);      /* radio-label/text/label       → text/neutral/strong · L: #1c1c1c  D: #ffffff */
+  --radio-label-text-sublabel:     var(--color-text-muted);       /* radio-label/text/sublabel    → text/neutral/muted  · L: #7b7b7b  D: #989dae */
+  --radio-label-text-description:  var(--color-text-muted);       /* radio-label/text/description → text/neutral/muted  · L: #7b7b7b  D: #989dae */
+
+  /* ↳radio-card — L3 tokens (8 vars; 1 skipped: radio-card/border/active #16).
+     Figma: ↳radio-card ComponentSet, page ❖ Radio, collection VariableCollectionId:1902:2617.
+     L3 variable IDs: 2609:4549–55 (bg/default–border/default), 4051:34511–12 (bg/selected–bg/selected-hover).
+     bg/selected and bg/selected-hover: intentionally mono-tonal semantic tokens;
+     L3 dark overrides in [data-theme="dark"] restore Figma-parity dark values.
+     SKIPPED: radio-card/border/active (ID 2609:4551) — Figma brand/primary/light L=stpatrick/500 (#513ebe)
+       ≠ repo --color-brand-primary-light (stpatrick/400, #7263cc); shared semantic parity gap; requires separate DS approval.
+     I-23 open (hover card border removal). I-29 open (shadow). NF-01: bg/disabled not in Figma.
+     DT-D1.1 2026-11-27. */
+  --radio-card-bg-default:         var(--color-surface-white);        /* radio-card/bg/default        → surface/neutral/white · L: #ffffff  D: #24262e */
+  --radio-card-bg-hover:           var(--color-surface-weak);         /* radio-card/bg/hover          → surface/neutral/weak  · L: #f6f7f8  D: #2d2f39 */
+  --radio-card-bg-selected:        var(--color-brand-primary-lighter); /* radio-card/bg/selected       → surface/brand/primary · L: #eceaf8  D: #0f0c24 — L3 dark override in [data-theme=dark] */
+  --radio-card-bg-selected-hover:  var(--color-brand-primary-hover);  /* radio-card/bg/selected-hover → surface/brand/primary/hover · L: #dad6f2  D: #20184b — L3 dark override in [data-theme=dark] */
+  --radio-card-border-default:     var(--color-border-subtle);        /* radio-card/border/default    → border/neutral/subtle · L: #eaeaea  D: #515567 */
+  --radio-card-text-label:         var(--color-text-strong);          /* radio-card/text/label        → text/neutral/strong · L: #1c1c1c  D: #ffffff */
+  --radio-card-text-sublabel:      var(--color-text-muted);           /* radio-card/text/sublabel     → text/neutral/muted  · L: #7b7b7b  D: #989dae */
+  --radio-card-text-description:   var(--color-text-muted);           /* radio-card/text/description  → text/neutral/muted  · L: #7b7b7b  D: #989dae */
+
+  /* ↳radio-card-exchange — L3 tokens (13 vars; 1 skipped: radio-card-exchange/border/selected #29).
+     Figma: ↳radio-card-exchange ComponentSet, page ❖ Radio, collection VariableCollectionId:1902:2617.
+     L3 variable IDs: 4052:34554–67 (all 14 exchange vars except skipped #29).
+     bg/selected, bg/selected-hover, border/hover: L3 dark overrides in [data-theme="dark"].
+     SKIPPED: radio-card-exchange/border/selected (ID 4052:34562) — Figma border/brand/default-primary
+       Dark=stpatrick/200 (#b8b0e5) ≠ repo --color-border-brand-primary (stpatrick/400, #7263cc);
+       dark parity gap; L3 dark override not in approved list; requires separate approval.
+     E-02 open: text/label default/selected/disabled all alias text/neutral/default.
+     DT-D1.1 2026-11-27. */
+  --radio-card-exchange-bg-default:          var(--color-surface-white);         /* radio-card-exchange/bg/default        → surface/neutral/white · L: #ffffff  D: #24262e */
+  --radio-card-exchange-bg-hover:            var(--color-surface-soft);          /* radio-card-exchange/bg/hover          → surface/neutral/soft  · L: #f4f4f6  D: #2d2f39 */
+  --radio-card-exchange-bg-selected:         var(--color-brand-primary-lighter); /* radio-card-exchange/bg/selected       → surface/brand/primary · L: #eceaf8  D: #0f0c24 — L3 dark override in [data-theme=dark] */
+  --radio-card-exchange-bg-selected-hover:   var(--color-brand-primary-hover);   /* radio-card-exchange/bg/selected-hover → surface/brand/primary/hover · L: #dad6f2  D: #20184b — L3 dark override in [data-theme=dark] */
+  --radio-card-exchange-bg-focused:          var(--color-surface-white);         /* radio-card-exchange/bg/focused        → surface/neutral/white · L: #ffffff  D: #24262e */
+  --radio-card-exchange-bg-disabled:         var(--color-surface-white);         /* radio-card-exchange/bg/disabled       → surface/neutral/white · L: #ffffff  D: #24262e */
+  --radio-card-exchange-border-default:      var(--color-border-subtle);         /* radio-card-exchange/border/default    → border/neutral/subtle · L: #eaeaea  D: #515567 */
+  --radio-card-exchange-border-hover:        var(--color-brand-primary-hover);   /* radio-card-exchange/border/hover      → surface/brand/primary/hover · L: #dad6f2  D: #20184b — L3 dark override in [data-theme=dark] (E-01 cross-role: surface token on stroke; DS pattern confirmed) */
+  --radio-card-exchange-border-focused:      var(--color-border-subtle);         /* radio-card-exchange/border/focused    → border/neutral/subtle · L: #eaeaea  D: #515567 */
+  --radio-card-exchange-border-disabled:     var(--color-border-subtle);         /* radio-card-exchange/border/disabled   → border/neutral/subtle · L: #eaeaea  D: #515567 */
+  --radio-card-exchange-border-selected:     var(--color-border-brand-primary);  /* radio-card-exchange/border/selected   → border/brand/default-primary · L: #7263cc stpatrick/400  D: #b8b0e5 stpatrick/200 — L3 dark override in [data-theme=dark]. #29 resolved DT-D4.2 2026-12-03; Figma VariableID:4052:34562 verified §16.3. */
+  --radio-card-exchange-text-label-default:  var(--color-text-default);          /* radio-card-exchange/text/label/default  → text/neutral/default · L: #333333  D: #ccced7 */
+  --radio-card-exchange-text-label-selected: var(--color-text-default);          /* radio-card-exchange/text/label/selected → text/neutral/default · L: #333333  D: #ccced7 */
+  --radio-card-exchange-text-label-disabled: var(--color-text-default);          /* radio-card-exchange/text/label/disabled → text/neutral/default · L: #333333  D: #ccced7 (E-02 open: same as default/selected) */
+
   /* ── Switch (base control) ──
      Source: VariableCollectionId:1902:2617, single mode "variable".
      Figma namespace: switch/* · DS v2.1.0 · Naming applied 2026-08-03.
@@ -2257,6 +2319,17 @@
   /* have no dark counterpart — see line 743 note + Button-special GAP-02.    */
   --date-picker-text-active:       var(--prim-slate-900);             /* text/neutral/inverse dark = #1b1c22 */
   --date-picker-range-bg-selected: var(--prim-brand-stpatrick-900);   /* surface/brand/primary dark = #0f0c24 */
+
+  /* ↳radio-card and ↳radio-card-exchange — L3 dark overrides (5 vars).
+     Semantic tokens (--color-brand-primary-lighter, --color-brand-primary-hover) are intentionally
+     mono-tonal; these overrides restore Figma-parity dark values.
+     Pattern: date-picker precedent above. DT-D1.1 2026-11-27. */
+  --radio-card-bg-selected:                var(--prim-brand-stpatrick-900); /* surface/brand/primary dark = #0f0c24 */
+  --radio-card-bg-selected-hover:          var(--prim-brand-stpatrick-800); /* surface/brand/primary/hover dark = #20184b */
+  --radio-card-exchange-bg-selected:       var(--prim-brand-stpatrick-900); /* surface/brand/primary dark = #0f0c24 */
+  --radio-card-exchange-bg-selected-hover: var(--prim-brand-stpatrick-800); /* surface/brand/primary/hover dark = #20184b */
+  --radio-card-exchange-border-hover:      var(--prim-brand-stpatrick-800); /* surface/brand/primary/hover dark = #20184b */
+  --radio-card-exchange-border-selected:   var(--prim-brand-stpatrick-200); /* border/brand/default-primary dark = stpatrick/200 #b8b0e5. #29 resolved DT-D4.2 2026-12-03; Figma VariableID:4052:34562 dark alias ID 1766:2840 §16.3. */
 
 } /* end [data-theme="dark"] */
 

@@ -1,0 +1,276 @@
+/* ============================================================
+   RadioCardExchange — exchange-specific selectable card (↳radio-card-exchange)
+   Figma: ↳radio-card-exchange ComponentSet node 4048:34217, page ❖ Radio.
+   Tokens: L3 vars from tokens.css only — no :root block in this file.
+
+   Figma geometry:
+     Root:     360×60px HORIZONTAL (fixed height), gap=10, padding=14/16/14/16, cornerRadius=10
+     Left:     Exchange logo INSTANCE (32×32)
+     Center:   Option Label TEXT (256px wide, single line, flex:1 in runtime)
+     Right:    ↳radio INSTANCE (20×20)
+
+   State architecture (DT-D2-A corrected):
+     Visual states via combination of :has and CSS pseudo-classes:
+       :has(.radio-card-exchange__input:checked)  (native input state — survives uncontrolled nav)
+       .radio-card-exchange--disabled              (disabled prop — not runtime-navigable state)
+       :hover                                      (browser)
+       :focus-within                               (browser, fires on hidden input focus)
+
+   Hover border:
+     Exchange uses an Input Text-aligned border on hover — border color changes to
+     --radio-card-exchange-border-hover; NO box-shadow added (directive confirmed).
+     This is the key difference from ↳radio-card (which has no hover border per I-23).
+
+   Focus ring (DT-D2 directive):
+     "approved focus effect (no stacked ring on nested indicator)"
+     --shadow-focus-ring-primary applied to card via :focus-within.
+     Inner indicator suppresses its own focus ring via explicit styles below.
+
+   Selected border (#29 RESOLVED DT-D4.2 2026-12-03):
+     --radio-card-exchange-border-selected: Light var(--color-border-brand-primary) #7263cc,
+       Dark var(--prim-brand-stpatrick-200) #b8b0e5. Figma VariableID:4052:34562 §16.3.
+     Default/On + Focused/On wired to --radio-card-exchange-border-selected.
+     Hover/On correctly uses --radio-card-exchange-border-hover (unchanged).
+
+   Exchange bg/hover differs from radio-card bg/hover:
+     ↳radio-card-exchange bg/hover = surface/neutral/soft  (#F3F5F8 light)
+     ↳radio-card bg/hover           = surface/neutral/weak  (#F6F7F8 light)
+     (I-24 resolved: separate L3 namespace governs exchange surface correctly.)
+
+   Open findings:
+     I-35 / OD-08: Naming convention anomaly — cosmetic only
+     OD-09: Long label truncation unresolved — no truncation in v1
+   ============================================================ */
+
+/* -----------------------------------------------------------
+   .radio-card-exchange — root card container
+   OD-02: width: 100% — fills container width; Figma 360px is a baseline.
+   Height: Figma fixed 60px — preserved as min-height for content safety.
+   box-sizing: border-box — padding does not increase total width.
+   padding: 14/16/14/16 → top/right/bottom/left = 14px 16px.
+   gap=10 → --spacing-10 if exists, else closest fallback.
+   cursor: pointer — full card surface is interactive.
+   ⚠ Verify padding/gap/height values during Figma QA.
+   ----------------------------------------------------------- */
+.radio-card-exchange {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: var(--spacing-14, 14px) var(--spacing-16) var(--spacing-14, 14px) var(--spacing-16);
+  gap: var(--spacing-10, 10px);
+  background-color: var(--radio-card-exchange-bg-default);
+  border: 1px solid var(--radio-card-exchange-border-default);
+  border-radius: var(--radius-10, 10px);
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* -----------------------------------------------------------
+   .radio-card-exchange__input — visually hidden native radio input
+   Covers the full card area. :focus-within on card root renders focus ring.
+   ----------------------------------------------------------- */
+.radio-card-exchange__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+  border-radius: var(--radius-10, 10px);
+}
+
+.radio-card-exchange__input:disabled {
+  cursor: not-allowed;
+}
+
+/* -----------------------------------------------------------
+   Hover state
+   Exchange uses Input Text-aligned border on hover — border changes to
+   --radio-card-exchange-border-hover. No box-shadow (directive confirmed).
+   ----------------------------------------------------------- */
+.radio-card-exchange:not(.radio-card-exchange--disabled):hover {
+  background-color: var(--radio-card-exchange-bg-hover);
+  border-color: var(--radio-card-exchange-border-hover);
+}
+
+/* -----------------------------------------------------------
+   Selected/On state (Default + Focused)
+   DT-D2-A: :has(:checked) replaces --selected class (Defect A fix).
+   #29 PARTIAL: --radio-card-exchange-border-selected not in CSS.
+   Using --radio-card-exchange-border-default as stand-in.
+   Carry open: #29, DT-D2-A visual sign-off.
+   ----------------------------------------------------------- */
+.radio-card-exchange:has(.radio-card-exchange__input:checked):not(.radio-card-exchange--disabled) {
+  background-color: var(--radio-card-exchange-bg-selected);
+  /* #29 RESOLVED DT-D4.2: border/brand/default-primary → L:#7263cc D:#b8b0e5. Figma §16.3. */
+  border-color: var(--radio-card-exchange-border-selected);
+}
+
+/* Selected + Hover — Hover/On: bg=selected-hover, border=border-hover (token exists, READY) */
+.radio-card-exchange:has(.radio-card-exchange__input:checked):not(.radio-card-exchange--disabled):hover {
+  background-color: var(--radio-card-exchange-bg-selected-hover);
+  border-color: var(--radio-card-exchange-border-hover);
+}
+
+/* -----------------------------------------------------------
+   Focused state — :focus-within fires when hidden input gains focus
+   "approved focus effect (no stacked ring on nested indicator)"
+   --shadow-focus-ring-primary = components/buttons/important-focus equivalent.
+   AT-04.4: card-level ring only — inner indicator suppressed.
+   ----------------------------------------------------------- */
+.radio-card-exchange:not(.radio-card-exchange--disabled):focus-within {
+  box-shadow: var(--shadow-focus-ring-primary);
+  outline: none;
+}
+
+/* Focused/Off: bg=focused, border=border-focused */
+.radio-card-exchange:not(:has(.radio-card-exchange__input:checked)):not(.radio-card-exchange--disabled):focus-within {
+  background-color: var(--radio-card-exchange-bg-focused);
+  border-color: var(--radio-card-exchange-border-focused);
+}
+
+/* Focused/On: bg=selected, border=selected (#29 resolved) */
+.radio-card-exchange:has(.radio-card-exchange__input:checked):not(.radio-card-exchange--disabled):focus-within {
+  background-color: var(--radio-card-exchange-bg-selected);
+  /* #29 RESOLVED DT-D4.2: border/brand/default-primary → L:#7263cc D:#b8b0e5. Figma §16.3. */
+  border-color: var(--radio-card-exchange-border-selected);
+}
+
+/* -----------------------------------------------------------
+   Disabled state
+   bg=disabled, border=border-disabled. No shadow.
+   ----------------------------------------------------------- */
+.radio-card-exchange--disabled {
+  background-color: var(--radio-card-exchange-bg-disabled);
+  border-color: var(--radio-card-exchange-border-disabled);
+  cursor: not-allowed;
+}
+
+/* -----------------------------------------------------------
+   .radio-card-exchange__logo — 32×32 exchange logo slot
+   flex-shrink: 0 — OD-02: logo remains fixed-size as container narrows.
+   ----------------------------------------------------------- */
+.radio-card-exchange__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* -----------------------------------------------------------
+   .radio-card-exchange__label — Option Label TEXT
+   flex: 1 fills available space between logo and indicator.
+   Figma: 256px wide single line. OD-09 open: truncation TBD.
+   v1: no explicit truncation. Text flows naturally.
+   ----------------------------------------------------------- */
+.radio-card-exchange__label {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.43;
+  color: var(--radio-card-exchange-text-label-default);
+}
+
+/* DT-D2-A: label selected color via :has(:checked) — no --selected class needed on label */
+.radio-card-exchange:has(.radio-card-exchange__input:checked):not(.radio-card-exchange--disabled) .radio-card-exchange__label {
+  color: var(--radio-card-exchange-text-label-selected);
+}
+
+.radio-card-exchange__label--disabled {
+  color: var(--radio-card-exchange-text-label-disabled);
+}
+
+/* -----------------------------------------------------------
+   .radio-card-exchange__indicator — right-anchored visual radio
+   Paint-as-ring: indicator-bg (16×16) + indicator-box (13×13 or 8×8).
+   flex-shrink: 0 — fixed size regardless of container width.
+   AT-04.4: NO focus ring on inner indicator — card provides ring.
+   ----------------------------------------------------------- */
+.radio-card-exchange__indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.radio-card-exchange__indicator-bg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--radio-border-default);
+  box-shadow: var(--shadow-below-xs);
+  flex-shrink: 0;
+}
+
+.radio-card-exchange__indicator-box {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: var(--radius-full);
+  background-color: var(--radio-bg);
+  flex-shrink: 0;
+}
+
+/* --- Indicator: Selected/On state (DT-D2-A: :has replaces --selected class) --- */
+.radio-card-exchange:has(.radio-card-exchange__input:checked):not(.radio-card-exchange--disabled) .radio-card-exchange__indicator-bg {
+  background-color: var(--radio-border-active);
+  box-shadow: none;
+}
+
+.radio-card-exchange:has(.radio-card-exchange__input:checked):not(.radio-card-exchange--disabled) .radio-card-exchange__indicator-box {
+  width: 8px;
+  height: 8px;
+}
+
+/* --- Indicator: Hover/Off state (I-04 token used, carry open) --- */
+.radio-card-exchange:not(:has(.radio-card-exchange__input:checked)):not(.radio-card-exchange--disabled):hover .radio-card-exchange__indicator-bg {
+  background-color: var(--radio-dot-disabled);
+}
+
+/* --- Indicator: Focused/Off state (I-05 token used, carry open) --- */
+.radio-card-exchange:not(:has(.radio-card-exchange__input:checked)):not(.radio-card-exchange--disabled):focus-within .radio-card-exchange__indicator-bg {
+  background-color: var(--radio-border-active);
+  box-shadow: var(--shadow-below-xs);
+}
+
+/* --- Indicator: Disabled/Off state (box ABSENT per Figma A2.2) ---
+   DT-D2-A I-28 fix: --radio-border-disabled replaces --radio-border-default.
+   Computed: Light #EAEAEA, Dark #5C5C5C (not #515567). */
+.radio-card-exchange--disabled:not(:has(.radio-card-exchange__input:checked)) .radio-card-exchange__indicator-bg {
+  background-color: var(--radio-border-disabled);
+  box-shadow: none;
+}
+
+.radio-card-exchange--disabled:not(:has(.radio-card-exchange__input:checked)) .radio-card-exchange__indicator-box {
+  display: none;
+}
+
+/* --- Indicator: Disabled/On state (box 8×8) ---
+   DT-D2-A I-28 fix: --radio-border-disabled replaces --radio-border-default. */
+.radio-card-exchange--disabled:has(.radio-card-exchange__input:checked) .radio-card-exchange__indicator-bg {
+  background-color: var(--radio-border-disabled);
+  box-shadow: none;
+}
+
+.radio-card-exchange--disabled:has(.radio-card-exchange__input:checked) .radio-card-exchange__indicator-box {
+  width: 8px;
+  height: 8px;
+  display: block;
+  background-color: var(--radio-bg);
+}

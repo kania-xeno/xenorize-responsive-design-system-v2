@@ -1,0 +1,149 @@
+/* ============================================================
+   RadioLabel — radio + label row wrapper (↳radio-label)
+   Figma: ↳radio-label ComponentSet node 2164:10194, page ❖ Radio.
+   Tokens: L3 vars from tokens.css only — no :root block in this file.
+
+   Figma geometry:
+     Root FRAME: HORIZONTAL, gap=8, 300×20px baseline
+     Control width: 20×20px (↳radio instance)
+     Label:       Open Sans SemiBold 14px / 143% (20px line-height)   [DT-D3.2: var(--font-family-body)]
+     Sublabel:    Open Sans Regular  12px / 133%                      [DT-D3.2: var(--font-family-body)]
+     Description: Open Sans Regular  14px / 143%                     [DT-D3.2: var(--font-family-body)]
+
+   Token ownership rules:
+     --radio-label-* vars → owned by THIS file
+     --radio-*            → owned by Radio.css (do NOT override here)
+
+   Approved design decisions:
+     OD-01: Text wraps — no truncation, no indicator shrink (A2.3 2026-11-26)
+     OD-04: Link click must NOT alter radio selection — stopPropagation in JSX
+
+   Open findings (carry to DT-D2-A):
+     OD-03: Disabled text muting unconfirmed — no opacity/token applied here
+
+   Background: RadioLabel root stays transparent by DS decision. --radio-label-bg
+     is emitted in tokens.css but not applied here (surface/white → transparent root).
+
+   Link button: ↳buttons-link not yet implemented. Placeholder <a> or <button> uses
+     standard link styling. Update when ↳buttons-link ships.
+
+   Font: Open Sans (var(--font-family-body)) per DS typography system.
+   DT-D3.2: Sofia Pro not approved for Radio body text — replaced with DS body font tokens.
+   ============================================================ */
+
+/* -----------------------------------------------------------
+   .radio-label — root <label> element
+   HORIZONTAL layout, gap=8 (Figma gap).
+   OD-01: width auto; content drives width — text wraps freely.
+   cursor: pointer flows through to full label row.
+   align-items: flex-start — aligns radio indicator with first line of text.
+   ----------------------------------------------------------- */
+.radio-label {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--spacing-8);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* Disabled — cursor change */
+.radio-label--disabled {
+  cursor: not-allowed;
+}
+
+/* Flip — radio indicator moves to right side (flex-direction: row-reverse) */
+.radio-label--flip {
+  flex-direction: row-reverse;
+}
+
+/* -----------------------------------------------------------
+   .radio-label__control — wraps the ↳radio instance
+   flex-shrink: 0 — OD-01: indicator must remain 20×20 regardless of text height.
+   padding-top: 2px — optical cap-height alignment with 14px label text at 143% line-height.
+   ⚠ Verify this offset during Figma QA.
+   ----------------------------------------------------------- */
+.radio-label__control {
+  display: flex;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+/* -----------------------------------------------------------
+   .radio-label__text — column containing label row + description
+   flex: 1 fills remaining row space.
+   min-width: 0 enables text wrapping per OD-01.
+   ----------------------------------------------------------- */
+.radio-label__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  flex: 1;
+  min-width: 0;
+}
+
+/* -----------------------------------------------------------
+   .radio-label__label-row — label + optional sublabel + optional badge
+   Figma: Title FRAME HORIZONTAL, gap=4 (inferred from label row gap).
+   flex-wrap: wrap so badge drops below if title row is too narrow (OD-01).
+   ----------------------------------------------------------- */
+.radio-label__label-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+}
+
+/* Primary label — SemiBold 14px 143% */
+.radio-label__label {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.43;
+  color: var(--radio-label-text-label);
+  /* OD-01: no truncation, white-space wraps by default */
+}
+
+/* Sublabel — Regular 12px 133% */
+.radio-label__sublabel {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.33;
+  color: var(--radio-label-text-sublabel);
+}
+
+/* Badge slot — passes through consumer-provided badge */
+.radio-label__badge {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* -----------------------------------------------------------
+   .radio-label__description-area — column for description + link
+   gap: var(--spacing-4) between description text and link.
+   ----------------------------------------------------------- */
+.radio-label__description-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+/* Description — Regular 14px 143% */
+.radio-label__description {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body-md);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.43;
+  color: var(--radio-label-text-description);
+  /* OD-01: text wraps, no truncation */
+}
+
+/* -----------------------------------------------------------
+   .radio-label__link — SUPERSEDED by DS ButtonLink (DT-D3.3)
+   The link slot now renders <ButtonLink style="primary" size="small" />.
+   ButtonLink.css owns all link-button/* token bindings.
+   This placeholder block has been removed — no .radio-label__link class
+   is applied in production RadioLabel.jsx as of DT-D3.3.
+   ----------------------------------------------------------- */
