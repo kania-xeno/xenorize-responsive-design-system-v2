@@ -2331,6 +2331,14 @@
   --radio-card-exchange-border-hover:      var(--prim-brand-stpatrick-800); /* surface/brand/primary/hover dark = #20184b */
   --radio-card-exchange-border-selected:   var(--prim-brand-stpatrick-200); /* border/brand/default-primary dark = stpatrick/200 #b8b0e5. #29 resolved DT-D4.2 2026-12-03; Figma VariableID:4052:34562 dark alias ID 1766:2840 §16.3. */
 
+  /* ↳phone-number — L3 dark override (1 existing var; DT-R1 2026-12-15).
+     input-text/phone-number/border/focus (Figma 2609:4437) → border/brand/default-primary
+     → Light stpatrick/400 #7263cc · Dark stpatrick/200 #b8b0e5 (live Figma, DT-R1 gate).
+     The shared L2 --color-brand-primary-light has no dark counterpart and other
+     components consume it, so it is NOT changed. Applies to Focus and Open Number
+     (same Figma binding). --input-text-phone-number-border-filled is NOT changed here. */
+  --input-text-phone-number-border-focus:  var(--prim-brand-stpatrick-200);
+
 } /* end [data-theme="dark"] */
 
 /* ═══════════════════════════════════════════════════════════════════════════

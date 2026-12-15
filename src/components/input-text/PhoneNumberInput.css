@@ -1,0 +1,106 @@
+/* =============================================================================
+   PhoneNumberInput.css — scoped adapter for the country selector + overlay
+   Figma: ↳phone-number set 1971:2735 · Open Number 4235:7995 / 7994 / 7993
+   Scope: only elements carrying `.phone-number-input` (country selector present)
+          and the portaled `.phone-number-input__panel`.
+          Legacy icon-only rendering (no `countries`) is untouched.
+
+   Does NOT edit or duplicate InputText.css, CompactSelectForInput.css,
+   DropdownList.css, DropdownOption.css or FormField.css. All colours come from
+   existing L3 tokens. `--_pni-*` are internal layout props (same convention as
+   `--_it-*` / `--_csfi-*`), not design tokens.
+   ============================================================================= */
+
+/* ── Field composition (Figma "Phone" frame: padding 0, trigger flush-left) ──────
+   Root keeps the border / radius / fill from `.input-text--phone-number`.
+   Trigger (↳compact-select-for-input) sits flush at the left edge; the native
+   input carries the Figma "Input" frame padding (L/R):
+     md 12/10 · sm 12/8 · xs 10/6                                                */
+
+.input-text--phone-number.phone-number-input {
+  padding-inline: 0;
+  gap: 0;
+  overflow: hidden;      /* trigger has square corners; follow the field's rounded border */
+}
+
+.phone-number-input .compact-select-for-input {
+  flex-shrink: 0;
+}
+
+.phone-number-input.input-text--md .input-text__field { padding-inline: var(--spacing-12) var(--spacing-10); }
+.phone-number-input.input-text--sm .input-text__field { padding-inline: var(--spacing-12) var(--spacing-8);  }
+.phone-number-input.input-text--xs .input-text__field { padding-inline: var(--spacing-10) var(--spacing-6);  }
+
+/* ── Open visual (independent of focus) ──────────────────────────────────────────
+   Figma Open Number = Focus look on the Phone frame (stroke border/focus, fill
+   bg/focus, focus effect). Focus is `:focus-within`, which is false while focus is
+   inside the portaled search field, so Open is driven by an explicit modifier.
+   Specificity (6 classes) beats the hover rule in InputText.css.
+   Error keeps its own ring while open (matches existing :focus-within precedence).
+   Disabled can never be open.                                                    */
+
+.input-text.input-text--phone-number.phone-number-input.input-text--open:not(.input-text--disabled):not(.input-text--error) {
+  background-color:  var(--input-text-phone-number-bg-focus);
+  border-color:      var(--input-text-phone-number-border-focus);
+  box-shadow:        var(--shadow-focus-ring-neutral);
+  --_it-placeholder: var(--input-text-phone-number-placeholder-focus);
+}
+
+.input-text.input-text--phone-number.phone-number-input.input-text--open.input-text--error:not(.input-text--disabled) {
+  box-shadow: var(--shadow-focus-ring-error);
+}
+
+/* ── Floating panel (portaled to document.body) ─────────────────────────────────
+   Position comes from @floating-ui (inline `floatingStyles`); the panel is out of
+   flow, so it never changes the field height (84 / 80 / 76).
+   Width: authored 157px is the MINIMUM; it grows with the longest option, capped by
+   the available viewport width (`--_pni-max-w`, set by the floating-ui size
+   middleware). Height: authored 252px max, reduced only when neither side of the
+   field has room (`--_pni-max-h`).
+   z-index 1000 matches Modal / Drawer / Alert / Tooltip / InfoPopover — no CSS
+   custom property exists for it in the repo.                                      */
+
+.phone-number-input__panel {
+  --_pni-panel-min-w: 157px;
+  z-index: 1000;
+  box-sizing: border-box;
+  min-width: var(--_pni-panel-min-w);
+  width: max-content;
+  max-width: var(--_pni-max-w, 100vw);
+}
+
+/* DropdownList owns its own width (340px standalone). Inside the phone panel it
+   fills the panel; its internal padding / gap / radius / shadow are untouched.   */
+.phone-number-input__panel .dropdown-list {
+  width: 100%;
+  max-height: var(--_pni-max-h, 252px);
+}
+
+/* ── Empty search result ("No countries found") ─────────────────────────────────
+   Text approved in DT-R1 brief; the treatment is not authored in Figma. Reuses the
+   dropdown option text metrics and the existing subtext token — no new values.   */
+.phone-number-input__empty {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--spacing-8);
+  font-family:    var(--text-style-body-regular-md-font-family);
+  font-weight:    var(--text-style-body-regular-md-font-weight);
+  font-size:      var(--text-style-body-regular-md-font-size);
+  line-height:    var(--text-style-body-regular-md-line-height);
+  letter-spacing: var(--text-style-body-regular-md-letter-spacing);
+  color: var(--dropdown-items-subtext-default);
+}
+
+/* Visually hidden live region for the empty-state announcement */
+.phone-number-input__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
