@@ -9,6 +9,7 @@ import React from 'react';
  *
  * Asset colors are asset-owned — do NOT apply DS tokens to fill values.
  */
+export default function Israel({ width = 24, height = 24 }) {
   return (
     <svg
       width={width}
