@@ -1,0 +1,35 @@
+import React from 'react';
+
+/**
+ * Trinidad and Tobago — country flag asset (SVG component)
+ *
+ * Source: Assets V.2.0.0 → ↪️ ❖ Country Flags → Trinidad and Tobago (node 2:2113)
+ * Natural size: 24×24px (circular flag icon).
+ * Structure: 4 filled paths (#F0F0F0, black, #D80027).
+ *
+ * Asset colors are asset-owned — do NOT apply DS tokens to fill values.
+ */
+export default function TrinidadAndTobago({ width = 24, height = 24 }) {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <g clipPath="url(#clip0_2_2113)">
+        <path d="M6.49763 1.33246C5.42335 1.88694 4.41493 2.61374 3.51436 3.5143C2.61375 4.41491 1.88696 5.42333 1.33252 6.49761L9.04847 14.9515L17.5023 22.6674C18.5767 22.1129 19.5851 21.3861 20.4856 20.4856C21.3863 19.585 22.113 18.5766 22.6675 17.5023L14.9515 9.04841L6.49763 1.33246Z" fill="#F0F0F0"/>
+        <path d="M20.4857 20.4856C20.989 19.9822 21.438 19.4451 21.8333 18.8817L5.11834 2.16675C4.55495 2.56195 4.01781 3.01092 3.51442 3.51431C3.01103 4.0177 2.56206 4.55484 2.16681 5.11828L18.8817 21.8332C19.4451 21.4379 19.9823 20.989 20.4857 20.4856Z" fill="black"/>
+        <path d="M3.51431 20.4856C7.30026 24.2716 12.9861 24.9983 17.5023 22.6674L1.33251 6.49762C-0.998347 11.0138 -0.271457 16.6997 3.51431 20.4856V20.4856Z" fill="#D80027"/>
+        <path d="M20.4856 3.51437C16.6997 -0.271537 11.0139 -0.998287 6.49768 1.33248L22.6674 17.5024C24.9984 12.9862 24.2716 7.30027 20.4856 3.51437V3.51437Z" fill="#D80027"/>
+      </g>
+      <defs>
+        <clipPath id="clip0_2_2113">
+          <rect width="24" height="24" fill="white"/>
+        </clipPath>
+      </defs>
+    </svg>
+  );
+}

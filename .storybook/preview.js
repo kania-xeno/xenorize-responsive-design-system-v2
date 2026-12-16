@@ -216,6 +216,18 @@ const preview = {
                 '*',
               ],
             ],
+            'Radio',
+            [
+              // DT-D3.2: three public entries only — Radio, Radio Label, Radio Card Exchange.
+              // QA fixtures moved to Internal/Radio/QA (Radio.stories.jsx).
+              'Radio',
+              // DT-D3.3: added 'State Matrix — All 8 States' (bare Radio 4×2 fixture).
+              ['Component Family — All Types', 'State Matrix — All 8 States', 'Usage Examples', 'API Reference', 'Playground', '*'],
+              'Radio Label',
+              ['Playground', 'Full Anatomy', 'Flip=On', '*'],
+              'Radio Card Exchange',
+              ['States', '*'],
+            ],
             'Select',
             [
               'Select Basic',
@@ -243,6 +255,12 @@ const preview = {
             ],
             '*',
           ],
+          // AS-D2: Assets is a top-level section immediately after Components.
+          // Remaining roots (Foundations, Internal when opted in) keep their
+          // existing relative order via '*'.
+          'Assets',
+          ['Country Flags', ['Gallery']],
+          '*',
         ],
       },
     },
