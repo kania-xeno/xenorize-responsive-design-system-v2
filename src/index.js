@@ -38,10 +38,12 @@ export { default as DropdownList } from './components/dropdown/DropdownList.jsx'
 export { default as DropdownOption } from './components/dropdown/DropdownOption.jsx';
 export { default as FormField } from './components/input-text/FormField.jsx';
 export { default as HintText } from './components/key-component/HintText.jsx';
+export { default as IndonesiaFlag } from './assets/flags/Indonesia.jsx';
 export { default as InfoPopover } from './components/info-popover/InfoPopover.jsx';
 export { default as KeyIcon } from './components/key-component/KeyIcon.jsx';
 export { default as LabelKey } from './components/key-component/LabelKey.jsx';
 export { default as LinkInput } from './components/input-text/LinkInput.jsx';
+export { default as MalaysiaFlag } from './assets/flags/Malaysia.jsx';
 export { default as Modal } from './components/modal/Modal.jsx';
 export { default as ModalFooter } from './components/modal/ModalFooter.jsx';
 export { default as ModalHeader } from './components/modal/ModalHeader.jsx';
@@ -56,6 +58,7 @@ export { default as SelectCoin } from './components/select/SelectCoin.jsx';
 export { default as SelectCountry } from './components/select/SelectCountry.jsx';
 export { default as SelectExchange } from './components/select/SelectExchange.jsx';
 export { default as SelectInline } from './components/select/SelectInline.jsx';
+export { default as SingaporeFlag } from './assets/flags/Singapore.jsx';
 export { default as StatusModal } from './components/modal/StatusModal.jsx';
 export { default as Switch } from './components/switch/Switch.jsx';
 export { default as SwitchCard } from './components/switch/SwitchCard.jsx';
@@ -64,4 +67,8 @@ export { default as SwitchLabel } from './components/switch/SwitchLabel.jsx';
 export { default as TimeFilter } from './components/date-picker/TimeFilter.jsx';
 export { default as Tooltip } from './components/tooltip/Tooltip.jsx';
 export { default as TopStatus } from './components/avatar/TopStatus.jsx';
+export { default as UnitedStatesFlag } from './assets/flags/UnitedStates.jsx';
 export { default as WeekdayLabels } from './components/date-picker/WeekdayLabels.jsx';
+
+// Data — opt-in country / territory list for <PhoneNumberInput countries={createPhoneCountries()} />
+export { createPhoneCountries } from './data/phone-countries/phoneCountries.jsx';

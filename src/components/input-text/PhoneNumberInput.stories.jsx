@@ -8,6 +8,7 @@ import AmericanSamoaFlag from '../../assets/flags/AmericanSamoa.jsx';
 import AndorraFlag      from '../../assets/flags/Andorra.jsx';
 import AngolaFlag       from '../../assets/flags/Angola.jsx';
 import SingaporeFlag    from '../../assets/flags/Singapore.jsx';
+import { createPhoneCountries } from '../../data/phone-countries/phoneCountries.jsx';
 
 // ── Sample data (STORY ONLY — not a dataset) ─────────────────────────────────
 // Built from the 7 existing repo flag assets that have an unambiguous calling code.
@@ -279,6 +280,35 @@ export const WithCountrySelect = {
     </div>
   ),
   args: { size: 'md' },
+};
+
+/**
+ * Full picker: every country / territory in the reusable dataset (src/data/phone-countries).
+ * Indonesia (+62) is the default. The list is opt-in — the component still ships no dataset.
+ * `code` is the unique selection ID, so countries that share a dial code (US / Canada / Jamaica /
+ * Puerto Rico / Dominican Republic all use +1) stay separate choices.
+ */
+const ALL_COUNTRIES = createPhoneCountries();
+export const AllCountries = {
+  name: 'Country select — All Countries',
+  render: () => {
+    const [code, setCode] = useState('ID');
+    const [num, setNum] = useState('');
+    const current = ALL_COUNTRIES.find((c) => c.code === code);
+    return (
+      <div style={{ width: 320 }}>
+        <FormField label="Phone number" hint={`Selected: ${current.code} · ${current.name} · ${current.dialCode} (${ALL_COUNTRIES.length} countries and territories)`}>
+          <PhoneNumberInput
+            countries={ALL_COUNTRIES}
+            countryCode={code}
+            onCountryChange={(c) => setCode(c.code)}
+            value={num}
+            onChange={(e) => setNum(e.target.value)}
+          />
+        </FormField>
+      </div>
+    );
+  },
 };
 
 /** Open Number, per size. Panel is out of flow: the field keeps its height with the panel open. */

@@ -86,14 +86,19 @@ const normalize = (s) =>
   String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const digitsOf = (s) => String(s ?? '').replace(/\D/g, '');
 
-/** Match by country name (case/diacritic-insensitive) or calling code ("+65", "65"). */
+/**
+ * Match by country name (case/diacritic-insensitive, substring) or calling code ("+65", "65", "1 684").
+ * Calling codes match as a PREFIX of the code's digits, so "+62" does not also list +262 and
+ * "+1" lists the +1 / +1 xxx family but not +91 or +213 (a substring match is too noisy for a
+ * full country list).
+ */
 function matchesQuery(country, query) {
   const q = normalize(query);
   if (!q) return true;
   if (normalize(country.name).includes(q)) return true;
   if (/^\+?[\d\s\-()]+$/.test(q)) {
     const qd = digitsOf(q);
-    return qd.length > 0 && digitsOf(country.dialCode).includes(qd);
+    return qd.length > 0 && digitsOf(country.dialCode).startsWith(qd);
   }
   return false;
 }
@@ -165,6 +170,15 @@ export default function PhoneNumberInput({
     () => (hasSelector ? countries.filter((c) => matchesQuery(c, query)) : []),
     [hasSelector, countries, query]
   );
+
+  // A new search result set starts at the top (with long lists the previous scroll offset would
+  // otherwise leave the first matches scrolled out of view).
+  // (Skipped for the empty query so DropdownList's scroll-selected-into-view on open is kept.)
+  useEffect(() => {
+    if (!open || query === '') return;
+    const list = panelRef.current?.querySelector('.dropdown-list__options');
+    if (list) list.scrollTop = 0;
+  }, [open, query]);
 
   // ── Floating overlay (DS mechanism: @floating-ui/react + portal) ───────────
   const { refs, floatingStyles, placement, isPositioned } = useFloating({
@@ -391,7 +405,9 @@ export default function PhoneNumberInput({
           disabled={disabled}
           isOpen={open}
           onClick={() => setOpen(!open)}
-          aria-label={countryAriaLabel}
+          // The flag is decorative (aria-hidden) and the visible text is only the dial code, so the
+          // accessible name carries the selected country: "Country calling code: United States +1".
+          aria-label={`${countryAriaLabel}: ${selected.name} ${selected.dialCode}`}
         />
       ) : (
         // Legacy icon-only treatment (showCountrySelect=false or no `countries`).
