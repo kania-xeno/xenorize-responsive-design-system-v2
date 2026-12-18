@@ -676,6 +676,11 @@
 
   --shadow-accordion: 0 1px 2px 0 rgba(23,23,23,0.04);
 
+  /* primitive.shadow.components.toggle.switch — Figma effect style `components/toggle/switch`:
+     DROP_SHADOW (0,2) blur 4 alpha/black/4 + (0,6) blur 10 alpha/black/8, spread 0.
+     Appearance-static (no dark override), mirrors tokens.json verbatim. Used by Segmented Control active pill. */
+  --shadow-components-toggle-switch: 0 2px 4px rgba(23,23,23,0.04), 0 6px 10px rgba(23,23,23,0.08);
+
 
   /* ═══════════════════════════════════════════════════════════════════════
      LAYER 2 — SEMANTIC: COLOR
@@ -1305,6 +1310,21 @@
   --button-group-item-text-default:    var(--color-text-muted);       /* #7b7b7b */
   --button-group-item-text-active:     var(--color-text-strong);      /* #1c1c1c */
   --button-group-item-text-disabled:   var(--color-icon-disabled);    /* #d1d1d1 */
+
+  /* ── Segmented Control (tabs) — Figma: segmented-ctrl/* + nested-seg-ctrl/* (component collection) ──
+     Phase 1 token sync (A2.4 §8). Figma file 0aVnOgjVWH1YL8JCnjXTBi; variable IDs verified live 2026-12-18.
+     Dark mode flips through the L2 semantic overrides in [data-theme="dark"] (no L3 dark block needed).
+     Values are Figma parity only — NOT a contrast pass (A2.4 F1–F3 open: text/default L, text/hover L+D, icon/default L). */
+  --segmented-ctrl-bg-track:          var(--color-surface-weak);     /* 2609:4573 surface/neutral/weak     · L #f6f7f8  D #2d2f39 */
+  --nested-seg-ctrl-bg-active:        var(--color-surface-white);    /* 2609:4537 surface/neutral/white    · L #ffffff  D #24262e */
+  --nested-seg-ctrl-text-default:     var(--color-text-muted);       /* 2609:4543 text/neutral/muted       · L #7b7b7b  D #989dae */
+  --nested-seg-ctrl-text-hover:       var(--color-text-subtle);      /* 2609:4545 text/neutral/subtle      · L #a3a3a3  D #6b7189 */
+  --nested-seg-ctrl-text-active:      var(--color-text-strong);      /* 2609:4542 text/neutral/strong      · L #1c1c1c  D #ffffff */
+  --nested-seg-ctrl-text-disabled:    var(--color-text-disabled);    /* 2609:4544 text/neutral/disabled    · L #d1d1d1  D #515567 */
+  --nested-seg-ctrl-icon-default:     var(--color-icon-soft);        /* 2609:4539 icon/soft                · L #a3a3a3  D #989dae */
+  --nested-seg-ctrl-icon-hover:       var(--color-icon-sub);         /* 2609:4541 icon/sub                 · L #5c5c5c  D #ccced7 */
+  --nested-seg-ctrl-icon-active:      var(--color-icon-strong);      /* 2609:4538 icon/strong              · L #1c1c1c  D #f6f7f8 */
+  --nested-seg-ctrl-icon-disabled:    var(--color-icon-disabled);    /* 2609:4540 icon/dissabled (Figma typo is the real name) · L #d1d1d1  D #515567 */
 
   /* ── Breadcrumb — canonical (Figma: nested-breadcrumb/*) ── */
   --nested-breadcrumb-text-default: var(--color-text-subtle);   /* #a3a3a3 — text/neutral/subtle */
