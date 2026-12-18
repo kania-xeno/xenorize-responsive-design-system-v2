@@ -131,6 +131,7 @@ const preview = {
               ],
               '*',
             ],
+            'Button Group',
             'Chart Donut',
             'Checkbox',
             [
@@ -228,6 +229,7 @@ const preview = {
               'Radio Card Exchange',
               ['States', '*'],
             ],
+            'Segmented Control',
             'Select',
             [
               'Select Basic',

@@ -1,0 +1,178 @@
+/* =============================================================================
+   Segmented Control (tabs) — Component Styles
+   Figma: Design System Scalable V.2.1.0 → ↳segmented-control (2210:17103)
+                                         → ↳segmented-control-items (2210:17122)
+   Spec: segmented-control-spec.md (A2.4 DT handoff · A2.3 §11 approved decisions)
+
+   Geometry (verified in Figma): track padding 4 / gap 4 / radius 10 (height 36);
+   item padding 4 / gap 6 / radius 6 / icon 20 / label Open Sans SemiBold 14 / 143% → height 28.
+
+   Tokens: only component variables from tokens.css (--segmented-ctrl-*, --nested-seg-ctrl-*),
+   the existing --radius-* / --spacing-* / --text-style-body-medium-md-* variables and the
+   approved --shadow-components-toggle-switch. No hardcoded colors.
+
+   Contrast F1–F3 (A2.4 §9) are fixed via three L3 alias changes in tokens.css (default text, hover text,
+   default icon) and verified in rendered Storybook. These intentionally diverge from Figma, which is not
+   updated yet. Hover item fill uses --nested-seg-ctrl-bg-hover (surface/neutral/soft-alt, approved); the Figma
+   variable re-alias is pending. Other release checks remain open.
+   ============================================================================= */
+
+.segmented-control {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+
+  /* Focus indicator colour = existing icon/strong token (Light #1c1c1c, Dark #f6f7f8). No new token. */
+  --_sc-focus-color: var(--color-icon-strong);
+}
+
+.segmented-control__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+/* ── Track (role="tablist") ─────────────────────────────────────────────── */
+.segmented-control__list {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: var(--radius-10);
+  background-color: var(--segmented-ctrl-bg-track);
+  /* The focus ring extends 4px from a tab (2px outline + 2px offset) = the track padding.
+     Never clip it. */
+  overflow: visible;
+}
+
+/* ── Tab (role="tab") ───────────────────────────────────────────────────── */
+.segmented-control__tab {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-6);
+  min-height: 28px;
+  margin: 0;
+  padding: var(--spacing-4);
+  border: 0;
+  border-radius: var(--radius-6);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--nested-seg-ctrl-text-default);
+  font-family: var(--text-style-body-medium-md-font-family);
+  font-weight: var(--text-style-body-medium-md-font-weight);
+  font-size: var(--text-style-body-medium-md-font-size);
+  line-height: var(--text-style-body-medium-md-line-height);
+  letter-spacing: var(--text-style-body-medium-md-letter-spacing);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 200ms ease-out,
+    background-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.segmented-control__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--nested-seg-ctrl-icon-default);
+  transition: color 200ms ease-out;
+}
+
+.segmented-control__icon > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.segmented-control__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Hover (not on the selected or a disabled tab) */
+.segmented-control__tab:hover:not([aria-selected='true']):not([aria-disabled='true']) {
+  background-color: var(--nested-seg-ctrl-bg-hover);
+  color: var(--nested-seg-ctrl-text-hover);
+}
+.segmented-control__tab:hover:not([aria-selected='true']):not([aria-disabled='true']) .segmented-control__icon {
+  color: var(--nested-seg-ctrl-icon-hover);
+}
+
+/* Disabled (unselected) */
+.segmented-control__tab[aria-disabled='true'] {
+  color: var(--nested-seg-ctrl-text-disabled);
+  cursor: not-allowed;
+}
+.segmented-control__tab[aria-disabled='true'] .segmented-control__icon {
+  color: var(--nested-seg-ctrl-icon-disabled);
+}
+
+/* Active / selected. Declared after Disabled so a selected-and-disabled tab keeps the Active look
+   (approved edge case AD-04: Active fill, pill shadow, Active text and icon tokens). */
+.segmented-control__tab[aria-selected='true'] {
+  background-color: var(--nested-seg-ctrl-bg-active);
+  box-shadow: var(--shadow-components-toggle-switch);
+  color: var(--nested-seg-ctrl-text-active);
+}
+.segmented-control__tab[aria-selected='true'] .segmented-control__icon {
+  color: var(--nested-seg-ctrl-icon-active);
+}
+
+/* Focus (keyboard only): 2px solid outline, 2px offset. Follows the tab's 6px radius. */
+.segmented-control__tab:focus {
+  outline: none;
+}
+.segmented-control__tab:focus-visible {
+  outline: 2px solid var(--_sc-focus-color);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1; /* ring above the neighbouring tab and its pill shadow */
+}
+
+/* Panels — spacing around panel content belongs to the consumer. */
+.segmented-control__panel[hidden] {
+  display: none;
+}
+.segmented-control__panel:focus-visible {
+  outline: 2px solid var(--_sc-focus-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented-control__tab,
+  .segmented-control__icon {
+    transition: none;
+  }
+}
+
+/* Forced colors: backgrounds and shadows are removed, so mark the selected tab with a system-colour
+   outline and keep the focus ring visible. */
+@media (forced-colors: active) {
+  .segmented-control__tab {
+    forced-color-adjust: auto;
+  }
+  .segmented-control__tab[aria-selected='true'] {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+  .segmented-control__tab[aria-disabled='true']:not([aria-selected='true']) {
+    color: GrayText;
+  }
+  .segmented-control__tab:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
