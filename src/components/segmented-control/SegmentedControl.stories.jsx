@@ -30,7 +30,7 @@ Clicking the active tab does nothing (no deselect, no duplicate \`onChange\`).
 
 **Names:** the tablist needs \`label\` or \`aria-label\`. Icon-only tabs require \`ariaLabel\`. Icons are decorative.
 
-**Contrast F1–F3 fixed in code.** Default text 11.78:1 (Light) / 8.48:1 (Dark), hover text 15.89:1 / 13.31:1, default icon 6.23:1 / 8.48:1. These aliases intentionally diverge from Figma, which is not updated yet. The hover fill (--nested-seg-ctrl-bg-hover, surface/neutral/soft-alt) makes Only Icon hover visibly distinct in Light and Dark; hover text and icon contrast stay above 4.5:1 and 3:1 on it. The Figma variable re-alias is pending. Other release checks remain open.
+**Contrast F1–F3 fixed.** Default text 11.78:1 (Light) / 8.48:1 (Dark), hover text 15.89:1 / 13.31:1, default icon 6.23:1 / 8.48:1. The hover fill (--nested-seg-ctrl-bg-hover, surface/neutral/soft-alt) makes Only Icon hover visibly distinct in Light and Dark; hover text and icon contrast stay above 4.5:1 and 3:1 on it. Figma and Storybook now match in Light and Dark for text/default, text/hover, icon/default and bg/hover. Other release checks remain open; release readiness is not declared.
 
 Figma prototype run: NOT VERIFIED.
         `,

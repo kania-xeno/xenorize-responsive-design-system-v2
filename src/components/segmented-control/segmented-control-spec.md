@@ -1,6 +1,6 @@
 # Segmented Control (tabs) — Component Spec
 
-Status: local implementation, Storybook-only. Not exported from `src/index.js`. Contrast findings F1–F3 are fixed in code and verified in rendered Storybook (see "Contrast findings F1–F3"); the fixes diverge from Figma, which is not updated. Other release checks remain open and release readiness is not declared. Figma prototype run: **NOT VERIFIED**.
+Status: local implementation, Storybook-only. Not exported from `src/index.js`. Contrast findings F1–F3 and the hover fill are fixed and verified in rendered Storybook, and the matching Figma variables are synced (see "Contrast findings F1–F3 and hover fill"). Other release checks remain open and release readiness is not declared. Figma prototype run: **NOT VERIFIED**.
 
 Source: Figma `Design System Scalable V.2.1.0` (`0aVnOgjVWH1YL8JCnjXTBi`) → page Segmented Control (`2210:17085`), container `↳segmented-control` (`2210:17103`), items `↳segmented-control-items` (`2210:17122`). Handoff: A2.4 DT Handoff Specification; decisions: A2.3 §11.
 
@@ -93,10 +93,10 @@ Label above track gap 6. Track: padding 4, gap 4, radius 10, height 36, items gr
 |---|---|
 | Track | `--segmented-ctrl-bg-track` |
 | Active pill fill | `--nested-seg-ctrl-bg-active` |
-| Hover item fill (enabled, unselected) | `--nested-seg-ctrl-bg-hover` → `--color-surface-soft-alt` (Figma `nested-seg-ctrl/bg/hover`, `VariableID:4273:257`, approved alias `surface/neutral/soft-alt`; Light `#ebecef`, Dark `#515567`). Figma re-alias pending: see below. |
+| Hover item fill (enabled, unselected) | `--nested-seg-ctrl-bg-hover` → `--color-surface-soft-alt` (Figma `nested-seg-ctrl/bg/hover`, `VariableID:4273:257`, approved alias `surface/neutral/soft-alt`; Light `#ebecef`, Dark `#515567`). Matches Figma. |
 | Active pill shadow | `var(--shadow-components-toggle-switch)` (existing value; no new alias; not applied to Switch) |
-| Text default / hover / active / disabled | `--nested-seg-ctrl-text-default` / `-hover` / `-active` / `-disabled` (default and hover diverge from Figma, see below) |
-| Icon default / hover / active / disabled | `--nested-seg-ctrl-icon-default` / `-hover` / `-active` / `-disabled` (default diverges from Figma, see below) |
+| Text default / hover / active / disabled | `--nested-seg-ctrl-text-default` / `-hover` / `-active` / `-disabled` (default and hover match Figma) |
+| Icon default / hover / active / disabled | `--nested-seg-ctrl-icon-default` / `-hover` / `-active` / `-disabled` (default matches Figma) |
 | Radius | `--radius-10` (track), `--radius-6` (tab) |
 | Spacing | `--spacing-4`, `--spacing-6` |
 | Type | `--text-style-body-medium-md-*` |
@@ -104,19 +104,20 @@ Label above track gap 6. Track: padding 4, gap 4, radius 10, height 36, items gr
 
 Dark values flip through the L2 `[data-theme="dark"]` overrides (requires `data-theme` on `<html>`, as Storybook does).
 
-## Contrast findings F1–F3 — fixed in code, diverges from Figma
+## Contrast findings F1–F3 and hover fill — fixed, Figma and Storybook in sync
 
-Three Segmented Control L3 aliases were repointed to existing semantic tokens. No shared semantic token, primitive or other component was changed. `tokens.css` and `tokens.json` are in sync.
+Three Segmented Control L3 aliases were repointed to existing semantic tokens, and a hover fill token was added. No shared semantic token, primitive or other component was changed. `tokens.css` and `tokens.json` are in sync, and the Figma variables were updated to match.
 
-| Finding | Token | Figma value (parity) | Code value | Before (L / D) | Rendered now (L / D) | Threshold |
+| Finding | Token (Figma variable) | Alias (Figma and code) | Resolved Light / Dark | Before (alias; contrast L / D) | Rendered now (L / D) | Threshold |
 |---|---|---|---|---|---|---|
-| F1 default text | `--nested-seg-ctrl-text-default` | `text/neutral/muted` | `var(--color-text-default)` | 3.95 / 4.93 | 11.78 / 8.48 | 4.5:1 |
-| F2 hover text | `--nested-seg-ctrl-text-hover` | `text/neutral/subtle` | `var(--color-text-strong)` | 2.35 / 2.76 | 15.89 / 13.31 | 4.5:1 |
-| F3 default icon | `--nested-seg-ctrl-icon-default` | `icon/soft` | `var(--color-icon-sub)` | 2.35 / 4.93 | 6.23 / 8.48 | 3:1 |
+| F1 default text | `--nested-seg-ctrl-text-default` (`2609:4543`) | `text/neutral/default` | `#333333` / `#ccced7` | `text/neutral/muted`; 3.95 / 4.93 | 11.78 / 8.48 | 4.5:1 |
+| F2 hover text | `--nested-seg-ctrl-text-hover` (`2609:4545`) | `text/neutral/strong` | `#1c1c1c` / `#ffffff` | `text/neutral/subtle`; 2.35 / 2.76 | 15.89 / 13.31 | 4.5:1 |
+| F3 default icon | `--nested-seg-ctrl-icon-default` (`2609:4539`) | `icon/sub` | `#5c5c5c` / `#ccced7` | `icon/soft`; 2.35 / 4.93 | 6.23 / 8.48 | 3:1 |
+| Hover fill | `--nested-seg-ctrl-bg-hover` (`4273:257`) | `surface/neutral/soft-alt` | `#ebecef` / `#515567` | none (first set to `surface/neutral/soft`, then corrected) | see below | n/a |
 
 Ratios are rendered Storybook colors against the effective track background (`--segmented-ctrl-bg-track`: Light `#f6f7f8`, Dark `#2d2f39`) in the built Storybook, for Default, Left Icon and Only Icon. Hover icon is unchanged (`icon/sub`, 6.23 / 8.48). Selected, disabled, focus, layout and keyboard behavior are unchanged.
 
-**Figma divergence.** Figma variables `nested-seg-ctrl/text/default` (2609:4543), `text/hover` (2609:4545) and `icon/default` (2609:4539) still hold the old aliases. Code now intentionally differs. Figma has not been edited. The designer needs to update the three variables (or reject the code change) before code and Figma agree again.
+**Figma and Storybook match.** After the Figma sync, `nested-seg-ctrl/text/default`, `text/hover`, `icon/default` and `bg/hover` alias the same semantic tokens as the code and resolve to the same colors in Light and Dark (table above; read back from Figma and compared with the Storybook values). The three Hover item variants (`2210:17130`, `2210:17132`, `2210:17135`) remain bound to `nested-seg-ctrl/bg/hover`. Hover icon stays `icon/sub` and Active icon stays `icon/strong` in both. The earlier code-versus-Figma differences and the pending hover re-alias are resolved.
 
 **Hover item background (approved: `surface/neutral/soft-alt`).** The approved Hover fill is `--nested-seg-ctrl-bg-hover`, aliased to `--color-surface-soft-alt`. It was first set to `surface/neutral/soft` and corrected, because that token matched the track and gave no usable cue. It applies only to enabled, unselected items on hover (the three Hover item variants in Figma, one per type). Default, Active and Disabled backgrounds, the track, the Active pill and shadow, focus, layout and keyboard behavior are unchanged. Hover text stays `text/strong` and hover icon stays `icon/sub`; Active icon stays `icon/strong`.
 
@@ -131,9 +132,7 @@ Verified in the built Storybook (resolved colors):
 
 All pass the 4.5:1 (text) and 3:1 (icon) targets. Only Icon hover is now visibly distinct from Default in both themes (fill changes by up to 11/255 per channel in Light and 47/255 in Dark, where Default is transparent over the track). The change is stronger in Dark than in Light; Light is a subtle, soft fill. Previously (`surface/neutral/soft`) the cue was 1.02:1 in Light and none in Dark.
 
-**Figma re-alias pending.** The Figma variable `nested-seg-ctrl/bg/hover` (`VariableID:4273:257`) still aliases `surface/neutral/soft` until it is re-aliased to `surface/neutral/soft-alt`. The Desktop Bridge was disconnected when this was applied, so the Figma update was not made or verified, and code currently leads Figma for this one token. The existing bindings on the three Hover item variants stay as they are.
-
-**Still open (not covered by F1–F3):** Figma prototype run (NOT VERIFIED), screen-reader pass, true browser zoom, REL-1 to REL-4, sticky-overlay obscuring, and the Figma re-alias of the hover fill (above).
+**Still open (the color sync does not close these):** Figma prototype run (NOT VERIFIED), screen-reader pass, true browser zoom, REL-1 to REL-4, and sticky-overlay obscuring. Completing the color sync is not a release-readiness decision.
 
 ## Accessible name check
 

@@ -1314,16 +1314,17 @@
   /* ── Segmented Control (tabs) — Figma: segmented-ctrl/* + nested-seg-ctrl/* (component collection) ──
      Phase 1 token sync (A2.4 §8). Figma file 0aVnOgjVWH1YL8JCnjXTBi; variable IDs verified live 2026-12-18.
      Dark mode flips through the L2 semantic overrides in [data-theme="dark"] (no L3 dark block needed).
-     Figma parity except three contrast fixes (A2.4 F1–F3): text-default, text-hover and icon-default are repointed
-     below and diverge from Figma until the Figma variables are updated. */
+     Contrast fixes (A2.4 F1–F3): text-default, text-hover and icon-default alias the semantic tokens noted below, and
+     bg-hover was added (surface/neutral/soft-alt). The Figma variables were synced to these aliases and match in
+     Light and Dark. */
   --segmented-ctrl-bg-track:          var(--color-surface-weak);     /* 2609:4573 surface/neutral/weak     · L #f6f7f8  D #2d2f39 */
   --nested-seg-ctrl-bg-active:        var(--color-surface-white);    /* 2609:4537 surface/neutral/white    · L #ffffff  D #24262e */
-  --nested-seg-ctrl-bg-hover:         var(--color-surface-soft-alt); /* 4273:257  surface/neutral/soft-alt · L #ebecef  D #515567 (Hover item fill; corrected from surface/neutral/soft) */
-  --nested-seg-ctrl-text-default:     var(--color-text-default);     /* 2609:4543 DIVERGES from Figma (text/neutral/muted)  · L #333333  D #ccced7 */
-  --nested-seg-ctrl-text-hover:       var(--color-text-strong);      /* 2609:4545 DIVERGES from Figma (text/neutral/subtle) · L #1c1c1c  D #ffffff */
+  --nested-seg-ctrl-bg-hover:         var(--color-surface-soft-alt); /* 4273:257  surface/neutral/soft-alt · L #ebecef  D #515567 (Hover item fill; matches Figma) */
+  --nested-seg-ctrl-text-default:     var(--color-text-default);     /* 2609:4543 text/neutral/default · L #333333  D #ccced7 (F1; matches Figma) */
+  --nested-seg-ctrl-text-hover:       var(--color-text-strong);      /* 2609:4545 text/neutral/strong  · L #1c1c1c  D #ffffff (F2; matches Figma) */
   --nested-seg-ctrl-text-active:      var(--color-text-strong);      /* 2609:4542 text/neutral/strong      · L #1c1c1c  D #ffffff */
   --nested-seg-ctrl-text-disabled:    var(--color-text-disabled);    /* 2609:4544 text/neutral/disabled    · L #d1d1d1  D #515567 */
-  --nested-seg-ctrl-icon-default:     var(--color-icon-sub);         /* 2609:4539 DIVERGES from Figma (icon/soft) · L #5c5c5c  D #ccced7 */
+  --nested-seg-ctrl-icon-default:     var(--color-icon-sub);         /* 2609:4539 icon/sub · L #5c5c5c  D #ccced7 (F3; matches Figma) */
   --nested-seg-ctrl-icon-hover:       var(--color-icon-sub);         /* 2609:4541 icon/sub                 · L #5c5c5c  D #ccced7 */
   --nested-seg-ctrl-icon-active:      var(--color-icon-strong);      /* 2609:4538 icon/strong              · L #1c1c1c  D #f6f7f8 */
   --nested-seg-ctrl-icon-disabled:    var(--color-icon-disabled);    /* 2609:4540 icon/dissabled (Figma typo is the real name) · L #d1d1d1  D #515567 */
