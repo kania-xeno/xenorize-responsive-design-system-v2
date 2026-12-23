@@ -1,0 +1,376 @@
+/* =============================================================================
+   Pagination — Component Styles
+   Figma: Design System Scalable V.2.1.0 → ↳pagination-group (2227:12933), ↳pagination-cells (2158:18124)
+   Spec: pagination-spec.md (A2 final decision sheet, 2026-12-23)
+
+   Only the page cell is new. First / Previous / Next / Last are Button (Neutral · Ghost · Small · Only Icon);
+   the rows-per-page and page-jump triggers are CompactSelect (Basic · X-Small); the menus are DropdownList
+   (hug, no search) + DropdownOption. Every override of those shared parts is scoped under .pagination and
+   changes no shared default.
+
+   Tokens: --pagination-cell-* and --pagination-group-* (tokens.css), plus existing --spacing-*, --radius-*,
+   --text-style-caption-regular-* and --shadow-regular-xsmall. No hardcoded colors.
+   Selected Dark values come from Pagination-scoped overrides in tokens.css, not from shared brand tokens.
+
+   Release readiness is not declared. See the Storybook QA notes in the stories.
+   ============================================================================= */
+
+.pagination-root {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pagination {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+
+  /* Focus indicator colour = existing icon/strong token (Light #1c1c1c, Dark #f6f7f8). No new token. */
+  --_pg-focus-color: var(--color-icon-strong);
+  /* Horizontal hit-area outset for cells (invisible). 4px at gap 8, 2px at gap 4. */
+  --_pg-hit-x: 4px;
+}
+
+.pagination--tight {
+  --_pg-hit-x: 2px;
+}
+
+/* ── Desktop row: Left (page info) · Group · Right (rows per page) ──────── */
+.pagination__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--spacing-24);
+  min-height: 32px;
+}
+
+.pagination__left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.pagination__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.pagination__info {
+  color: var(--pagination-group-text-page-info);
+  font-family:    var(--text-style-caption-regular-font-family);
+  font-weight:    var(--text-style-caption-regular-font-weight);
+  font-size:      var(--text-style-caption-regular-font-size);
+  line-height:    var(--text-style-caption-regular-line-height);
+  letter-spacing: var(--text-style-caption-regular-letter-spacing);
+  white-space: nowrap;
+}
+
+/* ── Group: nav buttons + pages ─────────────────────────────────────────── */
+.pagination__group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+}
+
+.pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.pagination--tight .pagination__pages {
+  gap: var(--spacing-4);
+}
+
+/* ── Mobile: Controls row (28) + Pagination group row (44) ──────────────── */
+.pagination--mobile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.pagination__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  min-height: 28px;
+}
+
+.pagination__controls-left,
+.pagination__controls-right {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.pagination__controls-right {
+  margin-left: auto;
+}
+
+.pagination--mobile .pagination__group {
+  min-height: 44px;
+}
+
+/* ── Cell (new, Pagination-owned) — Default / Hover / Selected / Disabled ── */
+.pagination__cell {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 32px;
+  height: 32px;
+  margin: 0;
+  /* 6px from the edge, with the 1px stroke drawn inside (Figma: padding 6, inside stroke) */
+  padding: 0 calc(var(--spacing-6) - 1px);
+  border: 1px solid var(--pagination-cell-border-default);
+  border-radius: var(--radius-4);
+  background-color: var(--pagination-cell-bg-default);
+  color: var(--pagination-cell-text-default);
+  font-family:    var(--text-style-caption-regular-font-family);
+  font-weight:    var(--text-style-caption-regular-font-weight);
+  font-size:      var(--text-style-caption-regular-font-size);
+  line-height:    var(--text-style-caption-regular-line-height);
+  letter-spacing: var(--text-style-caption-regular-letter-spacing);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 0.15s ease,
+    border-color     0.15s ease,
+    color            0.15s ease;
+}
+
+.pagination--full-radius .pagination__cell {
+  border-radius: var(--radius-full);
+}
+
+/* Invisible hit area: 40x44 for a 32x32 cell (approved tap-area rule). Neighbours only touch. */
+/* Absolute offsets are measured from the padding box, so add the 1px border to reach the stated outset. */
+button.pagination__cell::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  bottom: -7px;
+  left: calc(-1 * (var(--_pg-hit-x) + 1px));
+  right: calc(-1 * (var(--_pg-hit-x) + 1px));
+}
+
+.pagination__cell:hover:not(:disabled):not(.pagination__cell--ellipsis) {
+  background-color: var(--pagination-cell-bg-hover);
+  border-color: var(--pagination-cell-border-hover);
+  color: var(--pagination-cell-text-hover);
+}
+
+/* Selected = current page. Keeps its look under hover. */
+.pagination__cell.pagination__cell--selected,
+.pagination__cell.pagination__cell--selected:hover:not(:disabled) {
+  background-color: var(--pagination-cell-bg-selected);
+  border-color: var(--pagination-cell-border-selected);
+  color: var(--pagination-cell-text-selected);
+  cursor: default;
+}
+
+.pagination__cell:disabled {
+  background-color: var(--pagination-cell-bg-default);
+  border-color: var(--pagination-cell-border-default);
+  color: var(--pagination-cell-text-disabled);
+  cursor: not-allowed;
+}
+
+.pagination__cell--selected:disabled {
+  /* A disabled Selected cell keeps the Selected fill but uses the disabled label colour. */
+  background-color: var(--pagination-cell-bg-selected);
+  border-color: var(--pagination-cell-border-selected);
+  color: var(--pagination-cell-text-disabled);
+}
+
+/* Ellipsis: Default look, not interactive, not focusable (aria-hidden span). */
+.pagination__cell--ellipsis {
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Focus ring (keyboard :focus-visible only), scoped to cells + nav buttons ── */
+.pagination .pagination__cell:focus-visible,
+.pagination .pagination__nav.button:focus-visible {
+  outline: 2px solid var(--_pg-focus-color);
+  outline-offset: 2px;
+}
+
+.pagination .pagination__nav.button:focus-visible {
+  /* Replace the shared Button ring for Pagination only. */
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* ── Nav buttons: Desktop icon colour = pagination-group/icon/nav (icon/sub). Mobile keeps the Button default. ── */
+.pagination--desktop .pagination__nav.button {
+  color: var(--pagination-group-icon-nav);
+}
+
+.pagination__nav.button {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+/* Invisible hit area 40x44 (approved). */
+.pagination__nav.button::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  bottom: -7px;
+  left: -5px;
+  right: -5px;
+}
+
+/* ── Select triggers: CompactSelect X-Small, Pagination-scoped fit to Figma ──
+   Figma: 28px tall, caption/regular 12px, 16x16 chevron, shadow 0 1px 2px 4%, open keeps the default grey border.
+   The shared :focus-visible outline is NOT touched. */
+.pagination__select {
+  position: relative;
+  display: inline-flex;
+}
+
+.pagination .pagination__trigger.compact-select {
+  position: relative;
+  height: 28px;
+  font-family:    var(--text-style-caption-regular-font-family);
+  font-weight:    var(--text-style-caption-regular-font-weight);
+  font-size:      var(--text-style-caption-regular-font-size);
+  line-height:    var(--text-style-caption-regular-line-height);
+  letter-spacing: var(--text-style-caption-regular-letter-spacing);
+  box-shadow: var(--shadow-regular-xsmall);
+}
+
+.pagination .pagination__trigger .compact-select__icon-chevron,
+.pagination .pagination__trigger .compact-select__icon-chevron > svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Open: keep the default grey border (flip the chevron only). Border colour only; never outline. */
+.pagination .pagination__trigger.compact-select--open,
+.pagination .pagination__trigger.compact-select--open:hover:not(:disabled) {
+  border-color: var(--compact-select-border-default);
+}
+
+/* Invisible hit area: up to 44px tall (8px above and below). */
+.pagination .pagination__trigger.compact-select::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+}
+
+/* An open menu sits 6px above its trigger: the trigger hit area stops at the menu. */
+.pagination .pagination__trigger.compact-select--open::after {
+  top: -7px;
+}
+
+/* ── Menu panel (DropdownList hug + DropdownOption), Pagination-scoped ───── */
+.pagination__menu-wrap {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 20;
+}
+
+.pagination__menu-wrap:focus {
+  outline: none; /* the windowed panel is only focused programmatically, to keep Escape and arrows working */
+}
+
+/* Spacers keep the scroll length of the windowed list. They are flex children of the panel. */
+.pagination__menu-spacer {
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+.pagination__menu-wrap[data-align='right'] {
+  right: 0;
+}
+
+.pagination__menu-wrap[data-align='left'] {
+  left: 0;
+}
+
+.pagination .pagination__menu.dropdown-list {
+  width: 145px;
+  gap: var(--spacing-8);
+  /* Pagination-only soft border (Figma dropdown-list/border/default = border/neutral/soft). */
+  border: 1px solid var(--color-border-stroke-soft);
+  /* Figma draws the 1px stroke INSIDE the 145x228 panel: padding 8 incl. the stroke, so rows stay 129x36
+     and five rows give 16 + 5x36 + 4x8 = 228. Longer lists scroll. */
+  padding: calc(var(--spacing-8) - 1px);
+  max-height: 228px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.pagination .pagination__menu .dropdown-option {
+  height: 36px;
+  min-height: 36px;
+  flex: 0 0 auto;
+}
+
+/* Focused option: visible ring inside the row (shared rule uses brand colour; use the same scoped token here). */
+.pagination .pagination__menu .dropdown-option:focus-visible {
+  outline: 2px solid var(--_pg-focus-color);
+  outline-offset: -2px;
+}
+
+/* ── Measuring row (mobile 320px fit rule). Hidden, out of flow, not in the a11y tree. ── */
+.pagination__ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pagination__ghost-row {
+  display: inline-flex;
+  width: max-content;
+  gap: 0;
+}
+
+/* ── Forced colors ───────────────────────────────────────────────────────── */
+@media (forced-colors: active) {
+  .pagination__cell {
+    forced-color-adjust: auto;
+    border-color: ButtonText;
+  }
+  .pagination__cell--selected {
+    outline: 1px solid Highlight;
+    outline-offset: -2px;
+  }
+  .pagination__cell:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+  .pagination .pagination__cell:focus-visible,
+  .pagination .pagination__nav.button:focus-visible,
+  .pagination .pagination__menu .dropdown-option:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pagination__cell {
+    transition: none;
+  }
+}

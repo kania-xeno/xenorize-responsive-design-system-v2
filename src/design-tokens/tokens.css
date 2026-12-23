@@ -1329,6 +1329,26 @@
   --nested-seg-ctrl-icon-active:      var(--color-icon-strong);      /* 2609:4538 icon/strong              · L #1c1c1c  D #f6f7f8 */
   --nested-seg-ctrl-icon-disabled:    var(--color-icon-disabled);    /* 2609:4540 icon/dissabled (Figma typo is the real name) · L #d1d1d1  D #515567 */
 
+  /* ── Pagination — Figma: pagination-cell/* + pagination-group/* (component collection) ──
+     Figma file 0aVnOgjVWH1YL8JCnjXTBi. Aliases follow the approved A2 handoff (H0 B2–B4, H11 R4); Figma already
+     matches (re-aliased and new nav-icon variable applied 2026-12-23). The cell has four states only
+     (Default / Hover / Selected / Disabled); there is no Active state.
+     Selected fill, border and label do NOT flip through the shared brand tokens (they are mono-tonal), so the
+     Light values below are overridden in [data-theme="dark"] with primitives (Pagination-scoped, same pattern as
+     --date-picker-range-bg-selected). No shared token is changed. */
+  --pagination-cell-bg-default:      var(--color-surface-white);          /* 4283:35122 surface/neutral/white · L #ffffff  D #24262e */
+  --pagination-cell-bg-hover:        var(--color-surface-soft);           /* 4283:35123 surface/neutral/soft  · L #f4f4f6  D #2d2f39 */
+  --pagination-cell-bg-selected:     var(--color-brand-primary-lighter);  /* 4294:35815 surface/brand/primary · L #eceaf8  D #0f0c24 — dark override in [data-theme=dark] */
+  --pagination-cell-border-default:  var(--color-border-subtle);          /* 4283:35124 border/neutral/subtle · L #eaeaea  D #515567 */
+  --pagination-cell-border-hover:    var(--color-border-strong);          /* 4283:35125 border/neutral/strong · L #5c5c5c  D #989dae */
+  --pagination-cell-border-selected: var(--color-brand-primary-active);   /* 4294:35816 brand/primary/light   · L #513ebe  D #7263cc — dark override in [data-theme=dark] */
+  --pagination-cell-text-default:    var(--color-text-default);           /* 4283:35126 text/neutral/default  · L #333333  D #ccced7 */
+  --pagination-cell-text-hover:      var(--color-text-strong);            /* 4283:35127 text/neutral/strong   · L #1c1c1c  D #ffffff */
+  --pagination-cell-text-selected:   var(--color-brand-primary-darker);   /* 4283:35128 brand/primary/darker  · L #302571  D #9589d9 — dark override in [data-theme=dark] */
+  --pagination-cell-text-disabled:   var(--color-text-disabled);          /* 4283:35129 text/neutral/disabled · L #d1d1d1  D #515567 */
+  --pagination-group-text-page-info: var(--color-text-default);           /* 2609:4548  text/neutral/default  · L #333333  D #ccced7 */
+  --pagination-group-icon-nav:       var(--color-icon-sub);               /* 4307:42263 icon/sub              · L #5c5c5c  D #ccced7 (Desktop nav icons; Mobile keeps the Button default) */
+
   /* ── Breadcrumb — canonical (Figma: nested-breadcrumb/*) ── */
   --nested-breadcrumb-text-default: var(--color-text-subtle);   /* #a3a3a3 — text/neutral/subtle */
   --nested-breadcrumb-text-active:  var(--color-text-strong);   /* #1c1c1c — text/neutral/strong */
@@ -2342,6 +2362,13 @@
   /* have no dark counterpart — see line 743 note + Button-special GAP-02.    */
   --date-picker-text-active:       var(--prim-slate-900);             /* text/neutral/inverse dark = #1b1c22 */
   --date-picker-range-bg-selected: var(--prim-brand-stpatrick-900);   /* surface/brand/primary dark = #0f0c24 */
+
+  /* ↳pagination-cell — Selected L3 dark overrides (3 vars, Pagination-scoped).
+     Shared brand tokens are mono-tonal and are not changed. Values match the Figma theme collection, Dark mode.
+     Pattern: date-picker precedent above. Pagination implementation 2026-12-23. */
+  --pagination-cell-bg-selected:     var(--prim-brand-stpatrick-900); /* surface/brand/primary dark = #0f0c24 */
+  --pagination-cell-border-selected: var(--prim-brand-stpatrick-400); /* brand/primary/light dark   = #7263cc */
+  --pagination-cell-text-selected:   var(--prim-brand-stpatrick-300); /* brand/primary/darker dark  = #9589d9 */
 
   /* ↳radio-card and ↳radio-card-exchange — L3 dark overrides (5 vars).
      Semantic tokens (--color-brand-primary-lighter, --color-brand-primary-hover) are intentionally

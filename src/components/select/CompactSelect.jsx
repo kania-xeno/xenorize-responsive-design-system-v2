@@ -57,6 +57,12 @@ import './CompactSelect.css';
  * @param {string}    [aria-label]          — aria-label (required when no visible label is rendered)
  * @param {string}    [aria-labelledby]     — aria-labelledby when label is external
  * @param {string}    [aria-describedby]    — Additional aria-describedby id(s)
+ * @param {string}    [aria-controls]       — id of the popup listbox this trigger controls. Opt-in: omitted by default.
+ *                                            Provide it only while the popup is rendered.
+ * @param {'combobox'|'button'} [triggerRole='combobox'] — Opt-in. 'combobox' (default) keeps the existing
+ *                                            role="combobox". 'button' omits the role attribute so the trigger keeps
+ *                                            native button semantics (use for menu-style popups that move focus into
+ *                                            the listbox). aria-haspopup and aria-expanded are kept in both modes.
  * @param {string}    [className]           — Additional class on root button element
  */
 export default function CompactSelect({
@@ -92,6 +98,8 @@ export default function CompactSelect({
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
   'aria-describedby': ariaDescribedBy,
+  'aria-controls': ariaControls,
+  triggerRole = 'combobox',
 
   // Layout
   className = '',
@@ -151,9 +159,10 @@ export default function CompactSelect({
       id={triggerId}
       name={name}
       className={rootClass}
-      role="combobox"
+      role={triggerRole === 'button' ? undefined : 'combobox'}
       aria-haspopup="listbox"
       aria-expanded={isOpen}
+      aria-controls={ariaControls}
       aria-disabled={disabled || undefined}
       aria-invalid={error || undefined}
       aria-label={ariaLabel}

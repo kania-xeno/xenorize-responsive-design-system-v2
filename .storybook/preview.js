@@ -217,6 +217,26 @@ const preview = {
                 '*',
               ],
             ],
+            'Pagination',
+            [
+              'General',
+              [
+                'Playground',
+                'Desktop',
+                'Mobile',
+                'Boundaries',
+                'Single Page',
+                'Long Numbers at 320px',
+                'Large Page Counts',
+                'Breakpoint Fit',
+                'Rows Per Page Menu Open (Desktop)',
+                'Rows Per Page Menu Open (Mobile)',
+                'Page Jump Menu Open (Mobile)',
+                'Page Jump Menu Open (Large Count)',
+                'Accessible Name Check',
+                '*',
+              ],
+            ],
             'Radio',
             [
               // DT-D3.2: three public entries only — Radio, Radio Label, Radio Card Exchange.
